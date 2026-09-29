@@ -1,0 +1,117 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2212                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+sample.lines
+{
+    type                sets;
+    libs                (sampling);
+    writeControl    writeTime;
+
+    interpolationScheme cellPoint;
+    setFormat           raw;
+    fields          (nutMean pMean UMean UPrime2Mean);
+    sets
+    (
+        global538
+        {
+            type            face;
+            axis            z;
+            start           (0.538 0.0001 0);
+            end             (0.538 0.0001 0.738);
+        }
+        global238
+        {
+            type            face;
+            axis            z;
+            start           (0.238 0.0001 0);
+            end             (0.238 0.0001 0.738);
+        }
+        global088
+        {
+            type            face;
+            axis            z;
+            start           (0.088 0.0001 0);
+            end             (0.088 0.0001 0.738);
+        }
+        global038
+        {
+            type            face;
+            axis            z;
+            start           (0.038 0.0001 0);
+            end             (0.038 0.0001 0.738);
+        }
+        globalneg012
+        {
+            type            face;
+            axis            z;
+            start           (-0.012 0.0001 0.278);
+            end             (-0.012 0.0001 0.738);
+        }
+        globalneg062
+        {
+            type            face;
+            axis            z;
+            start           (-0.062 0.0001 0.298);
+            end             (-0.062 0.0001 0.738);
+        }
+        globalneg112
+        {
+            type            face;
+            axis            z;
+            start           (-0.112 0.0001 0.318);
+            end             (-0.112 0.0001 0.738);
+        }
+        globalneg162
+        {
+            type            face;
+            axis            z;
+            start           (-0.162 0.0001 0.348);
+            end             (-0.162 0.0001 0.738);
+        }
+        globalneg212
+        {
+            type            face;
+            axis            z;
+            start           (-0.212 0.0001 0.368);
+            end             (-0.212 0.0001 0.738);
+        }
+        globalneg262
+        {
+            type            face;
+            axis            z;
+            start           (-0.262 0.0001 0.363);
+            end             (-0.262 0.0001 0.738);
+        }
+        globalneg562
+        {
+            type            face;
+            axis            z;
+            start           (-0.562 0.0001 0.363);
+            end             (-0.562 0.0001 0.738);
+        }
+        globalneg962
+        {
+            type            face;
+            axis            z;
+            start           (-0.962 0.0001 0.363);
+            end             (-0.962 0.0001 0.738);
+        }
+        globalneg1442
+        {
+            type            face;
+            axis            z;
+            start           (-1.442 0.0001 0.0);
+            end             (-1.442 0.0001 0.738);
+        }
+    );
+
+}
+
+
+
+// ************************************************************************* //

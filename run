@@ -1,0 +1,14 @@
+#!/bin/bash
+surfaceFeatureExtract  > ./log/surfaceFeatureExtract.log 2>&1
+blockMesh  > ./log/blockMesh.log 2>&1
+decomposePar -decomposeParDict system/decomposeParDict.ptscotch > ./log/decomposePar.log 2>&1
+mpirun -np 6 snappyHexMesh -parallel -overwrite -decomposeParDict system/decomposeParDict.ptscotch  > ./log/snappyHexMesh.log 2>&1
+mpirun -np 6 renumberMesh -parallel -overwrite -constant -decomposeParDict system/decomposeParDict.ptscotch > ./log/renumberMesh.log 2>&1
+mpirun -np 6 checkMesh -parallel -decomposeParDict system/decomposeParDict.ptscotch > ./log/checkMesh.log 2>&1
+ls -d processor* | xargs -i rm -rf ./{}/0
+ls -d processor* | xargs -i cp -r 0.org ./{}/0
+mpirun -np 6 potentialFoam -parallel -noFunctionObjects -initialiseUBCs -decomposeParDict system/decomposeParDict.ptscotch > ./log/potentialFoam.log 2>&1
+mpirun -np 6 applyBoundaryLayer -parallel -ybl 0.01 -decomposeParDict system/decomposeParDict.ptscotch > ./log/boundary.log 2>&1
+mpirun -np 6 pimpleFoam -parallel  -decomposeParDict system/decomposeParDict.ptscotch > ./log/pimpleFoam.log 2>&1
+mpirun -np 6 foamToVTK -parallel -patches ahmed -one-boundary -noZero -no-internal > ./log/vtk.log 2>&1
+
