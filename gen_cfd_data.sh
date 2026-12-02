@@ -13,9 +13,9 @@ while true ; do
 done &
 
 # Loop through the run folders from 1 to 500
-seq 10 | while read i ; do
+seq 9 12 | while read i ; do
 		RUN_DIR="run_$i"
-		RUN_LOCAL_DIR="t_surface_ahmed_data/$RUN_DIR"
+		RUN_LOCAL_DIR="t_vol_ahmed_data_low/$RUN_DIR"
 
 		# Create the run directory if it doesn't exist
 		mkdir -p "$RUN_LOCAL_DIR"

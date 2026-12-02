@@ -10,5 +10,5 @@ ls -d processor* | xargs -i cp -r 0.org ./{}/0
 mpirun -np 6 potentialFoam -parallel -noFunctionObjects -initialiseUBCs -decomposeParDict system/decomposeParDict.ptscotch > ./log/potentialFoam.log 2>&1
 mpirun -np 6 applyBoundaryLayer -parallel -ybl 0.01 -decomposeParDict system/decomposeParDict.ptscotch > ./log/boundary.log 2>&1
 mpirun -np 6 pimpleFoam -parallel  -decomposeParDict system/decomposeParDict.ptscotch > ./log/pimpleFoam.log 2>&1
-mpirun -np 6 foamToVTK -parallel -patches ahmed -one-boundary -noZero -no-internal > ./log/vtk.log 2>&1
+mpirun -np 6 foamToVTK -parallel -noZero > ./log/vtk.log 2>&1
 
